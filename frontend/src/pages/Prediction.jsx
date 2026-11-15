@@ -2,6 +2,12 @@ import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "../App.css";
+import {
+  MapPin,
+  Target,
+  ChartNoAxesCombined,
+  FileText
+} from "lucide-react";
 
 function Prediction() {
   const navigate = useNavigate();
@@ -117,6 +123,62 @@ function Prediction() {
     }
   };
 
+  // -----------------------------
+  // DOWNLOAD 7-DAY PDF REPORT
+  // -----------------------------
+  const handleDownloadReport = async () => {
+    try {
+      setError("");
+
+      const response = await axios.post(
+        "http://127.0.0.1:5000/api/download-report",
+        {
+          forecast: forecast
+        },
+        {
+          responseType: "blob"
+        }
+      );
+
+      // Create downloadable PDF
+      const pdfBlob = new Blob(
+        [response.data],
+        { type: "application/pdf" }
+      );
+
+      const url = window.URL.createObjectURL(pdfBlob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "GroundPulse_7_Day_Report.pdf";
+
+      document.body.appendChild(link);
+      link.click();
+
+      link.remove();
+      window.URL.revokeObjectURL(url);
+
+    } catch (err) {
+      console.error("PDF download error:", err);
+
+      let message = "Unable to generate PDF report.";
+
+      if (err.response?.data instanceof Blob) {
+        try {
+          const errorData = JSON.parse(
+            await err.response.data.text()
+          );
+          message = errorData.error || message;
+        } catch {
+          // Keep default error message
+        }
+      }
+
+      setError(message);
+    }
+  };
+
+
   return (
     <div className="prediction-page">
 
@@ -187,7 +249,8 @@ function Prediction() {
             </div>
 
             <div className="location-tag">
-              📍 Varthur
+               <MapPin />
+               Varthur
             </div>
 
           </div>
@@ -402,7 +465,7 @@ function Prediction() {
             <div className="prediction-option">
 
               <div className="option-icon">
-                🎯
+                 <Target />
               </div>
 
               <div className="option-content">
@@ -437,7 +500,7 @@ function Prediction() {
             <div className="prediction-option">
 
               <div className="option-icon">
-                📊
+                 <ChartNoAxesCombined />
               </div>
 
               <div className="option-content">
@@ -533,7 +596,8 @@ function Prediction() {
                 </div>
 
                 <div className="results-location">
-                  📍 Varthur
+                  <MapPin />
+                   Varthur
                 </div>
 
               </div>
@@ -622,6 +686,17 @@ function Prediction() {
             </div>
 
           )}
+          {/* DOWNLOAD PDF REPORT */}
+<div className="report-download-section">
+  <button
+    className="report-download-button"
+    onClick={handleDownloadReport}
+    disabled={loadingForecast}
+  >
+    <FileText />
+    Download Prediction Report (PDF)
+  </button>
+</div>
 
         </div>
 

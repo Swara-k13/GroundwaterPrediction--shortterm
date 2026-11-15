@@ -10,6 +10,16 @@ import Prediction from "./pages/Prediction";
 import Analytics from "./pages/Analytics";
 import Chatbot from "./components/Chatbot";
 import "./App.css";
+import {
+  MapPin,
+  BrainCircuit,
+  ChartNoAxesCombined,
+  Target,
+  TrendingUp,
+  Droplets,
+  Sprout,
+  Search
+} from "lucide-react";
 
 function Landing() {
   const navigate = useNavigate();
@@ -93,32 +103,37 @@ function Landing() {
           </p>
 
           <div className="info-grid">
+          <div className="info-card">
+          <div className="info-icon">
+            <MapPin />
+    </div>
+    <div>
+      <span>Study Area</span>
+      <strong>Varthur, Bengaluru</strong>
+    </div>
+  </div>
 
-            <div className="info-card">
-              <div className="info-icon">📍</div>
-              <div>
-                <span>Study Area</span>
-                <strong>Varthur, Bengaluru</strong>
-              </div>
-            </div>
+  <div className="info-card">
+    <div className="info-icon">
+      <BrainCircuit />
+    </div>
+    <div>
+      <span>ML Model</span>
+      <strong>XGBoost Regression</strong>
+    </div>
+  </div>
 
-            <div className="info-card">
-              <div className="info-icon">🤖</div>
-              <div>
-                <span>ML Model</span>
-                <strong>XGBoost Regression</strong>
-              </div>
-            </div>
+  <div className="info-card">
+    <div className="info-icon">
+      <ChartNoAxesCombined />
+    </div>
+    <div>
+      <span>Forecast</span>
+      <strong>Short-Term Prediction</strong>
+    </div>
+  </div>
 
-            <div className="info-card">
-              <div className="info-icon">📊</div>
-              <div>
-                <span>Forecast</span>
-                <strong>Short-Term Prediction</strong>
-              </div>
-            </div>
-
-          </div>
+</div>
         </section>
 
 
@@ -230,35 +245,35 @@ function Landing() {
 
         <div className="about-grid">
 
-          <div className="about-card">
-            <span>📍</span>
-            <h3>Study Location</h3>
-            <p>
-              Varthur, Bengaluru — an urban region where
-              understanding groundwater fluctuations is important.
-            </p>
-          </div>
+  <div className="about-card">
+    <MapPin className="about-icon" />
+    <h3>Study Location</h3>
+    <p>
+      Varthur, Bengaluru — an urban region where
+      understanding groundwater fluctuations is important.
+    </p>
+  </div>
 
-          <div className="about-card">
-            <span>🎯</span>
-            <h3>Project Objective</h3>
-            <p>
-              Forecast groundwater level variations using
-              historical and environmental data.
-            </p>
-          </div>
+  <div className="about-card">
+    <Target className="about-icon" />
+    <h3>Project Objective</h3>
+    <p>
+      Forecast groundwater level variations using
+      historical and environmental data.
+    </p>
+  </div>
 
-          <div className="about-card">
-            <span>📈</span>
-            <h3>Our Approach</h3>
-            <p>
-              Apply machine learning regression models to
-              understand environmental patterns and predict
-              groundwater trends.
-            </p>
-          </div>
+  <div className="about-card">
+    <TrendingUp className="about-icon" />
+    <h3>Our Approach</h3>
+    <p>
+      Apply machine learning regression models to
+      understand environmental patterns and predict
+      groundwater trends.
+    </p>
+  </div>
 
-        </div>
+</div>
 
       </section>
 
@@ -378,39 +393,38 @@ function Landing() {
           shortages.
         </p>
 
-        <div className="impact-grid">
-
-          <div className="impact-card">
-            <span>💧</span>
-            <h3>Water Conservation</h3>
-            <p>
-              Encourages awareness of groundwater conditions
-              and responsible water usage.
-            </p>
-          </div>
-
-          <div className="impact-card">
-            <span>🌱</span>
-            <h3>Sustainable Planning</h3>
-            <p>
-              Supports informed decisions regarding water
-              resource management.
-            </p>
-          </div>
-
-          <div className="impact-card">
-            <span>🔍</span>
-            <h3>Early Insights</h3>
-            <p>
-              Provides short-term forecasts that can help
-              identify potential groundwater level changes.
-            </p>
-          </div>
-
-        </div>
-
+        
         <div className="impact-cta">
-          <h3>Ready to explore groundwater predictions?</h3>
+          <h3>Ready to<div className="impact-grid">
+
+  <div className="impact-card">
+    <Droplets className="impact-icon" />
+    <h3>Water Conservation</h3>
+    <p>
+      Encourages awareness of groundwater conditions
+      and responsible water usage.
+    </p>
+  </div>
+
+  <div className="impact-card">
+    <Sprout className="impact-icon" />
+    <h3>Sustainable Planning</h3>
+    <p>
+      Supports informed decisions regarding water
+      resource management.
+    </p>
+  </div>
+
+  <div className="impact-card">
+    <Search className="impact-icon" />
+    <h3>Early Insights</h3>
+    <p>
+      Provides short-term forecasts that can help
+      identify potential groundwater level changes.
+    </p>
+  </div>
+
+</div> explore groundwater predictions?</h3>
           <p>Turn environmental data into meaningful insights.</p>
 
           <button

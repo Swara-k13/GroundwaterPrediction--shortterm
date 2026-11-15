@@ -3961,3 +3961,51 @@ html {
   cursor: not-allowed;
   transform: none;
 }
+.info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #62cdbE;
+}
+
+.info-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+}
+/* Prediction page outline icons */
+
+.option-icon svg {
+  width: 25px;
+  height: 25px;
+  color: #62cdbe;
+  stroke-width: 1.7;
+}
+
+.location-tag,
+.results-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.location-tag svg,
+.results-location svg {
+  width: 16px;
+  height: 16px;
+  color: #62cdbe;
+  stroke-width: 1.8;
+}
+
+.report-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.report-download-button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}

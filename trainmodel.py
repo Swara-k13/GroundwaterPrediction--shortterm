@@ -129,7 +129,7 @@ xgb_r2, xgb_mae, xgb_rmse, xgb_pred = evaluate(
 # 7.1 MODEL COMPARISON GRAPH
 # ================================
 
-labels = ["R┬▓", "MAE", "RMSE"]
+labels = ["R2", "MAE", "RMSE"]
 
 rf_values = [rf_r2, rf_mae, rf_rmse]
 xgb_values = [xgb_r2, xgb_mae, xgb_rmse]
